@@ -1,0 +1,914 @@
+/* ==========================================================================
+   DESIGN SYSTEM & VARIABLES (SLICK DARK PALETTE)
+   ========================================================================== */
+:root {
+  --bg-color: #070B16;
+  --surface-color: #0F172A;
+  --surface-card: rgba(21, 29, 48, 0.75);
+  --border-color: #1E293B;
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  
+  --primary-color: #6366F1;     /* Vibrant Indigo */
+  --primary-glow: rgba(99, 102, 241, 0.3);
+  --secondary-color: #06B6D4;   /* Electric Cyan */
+  --accent-color: #F43F5E;      /* Magenta Rose */
+  
+  --text-primary: #F8FAFC;      /* Slate 50 */
+  --text-secondary: #94A3B8;    /* Slate 400 */
+  --text-muted: #64748B;        /* Slate 500 */
+  
+  /* Status Badges Colors */
+  --color-pending: #EAB308;
+  --color-confirmed: #3B82F6;
+  --color-dispatched: #8B5CF6;
+  --color-delivering: #06B6D4;
+  --color-success: #10B981;
+  --color-danger: #EF4444;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Outfit', sans-serif;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) transparent;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  height: 100vh;
+  overflow: hidden;
+}
+
+.hide {
+  display: none !important;
+}
+
+/* ==========================================================================
+   AUTHENTICATION OVERLAY GATE
+   ========================================================================== */
+.login-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg-color);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.glow-sphere {
+  position: absolute;
+  top: 15%;
+  right: 20%;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
+  filter: blur(40px);
+}
+
+.login-card {
+  background: var(--surface-card);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 28px;
+  width: 100%;
+  max-width: 440px;
+  padding: 40px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.login-logo {
+  font-size: 48px;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.login-header h1 {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.login-header p {
+  color: var(--secondary-color);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  margin-top: 4px;
+}
+
+.error-msg {
+  background-color: rgba(244, 63, 94, 0.12);
+  border: 1px solid rgba(244, 63, 94, 0.3);
+  color: var(--accent-color);
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   INPUTS & FORM STYLING
+   ========================================================================== */
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-group.full-width {
+  grid-column: span 2;
+}
+
+.input-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea {
+  width: 100%;
+  background-color: rgba(15, 23, 42, 0.6);
+  border: 1.5px solid var(--border-color);
+  border-radius: 12px;
+  color: var(--text-primary);
+  padding: 14px 16px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.2);
+}
+
+button[type="submit"],
+.action-btn {
+  width: 100%;
+  background-color: var(--primary-color);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 12px;
+  height: 52px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button[type="submit"]:hover,
+.action-btn:hover {
+  background-color: #4f46e5;
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   APP CONTAINER & NAVIGATION HEADER
+   ========================================================================== */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.console-header {
+  background-color: var(--surface-color);
+  border-bottom: 1.5px solid var(--border-color);
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo-emoji {
+  font-size: 32px;
+  margin-right: 12px;
+}
+
+.header-logo h1 {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.header-logo p {
+  color: var(--secondary-color);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-top: 1px;
+}
+
+.header-profile {
+  display: flex;
+  align-items: center;
+}
+
+.admin-badge {
+  display: flex;
+  align-items: center;
+  background-color: rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  padding: 8px 14px;
+  border-radius: 10px;
+  margin-right: 16px;
+}
+
+.dot-active {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-success);
+  margin-right: 8px;
+  box-shadow: 0 0 8px var(--color-success);
+}
+
+.admin-badge span {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.logout-btn {
+  background-color: rgba(244, 63, 94, 0.1);
+  border: 1.5px solid rgba(244, 63, 94, 0.2);
+  color: var(--accent-color);
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.logout-btn:hover {
+  background-color: rgba(244, 63, 94, 0.2);
+}
+
+/* ==========================================================================
+   SIDEBAR NAV & MAIN AREA LAYOUT
+   ========================================================================== */
+.console-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 260px;
+  background-color: var(--surface-color);
+  border-right: 1.5px solid var(--border-color);
+  padding: 24px 16px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nav-item {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 14px 16px;
+  border-radius: 12px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+}
+
+.nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+  color: var(--text-primary);
+}
+
+.nav-item.active {
+  background-color: rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  color: var(--primary-color);
+}
+
+.content-area {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+  background-color: var(--bg-color);
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.panel-title {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 24px;
+  letter-spacing: 0.2px;
+}
+
+.panel-subtitle {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-top: -18px;
+  margin-bottom: 24px;
+}
+
+.panel-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.panel-header-row .action-btn {
+  width: auto;
+  padding: 0 20px;
+  height: 44px;
+}
+
+/* ==========================================================================
+   TAB 1: ANALYTICS DASHBOARD STATS
+   ========================================================================== */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.metric-card {
+  background-color: var(--surface-color);
+  border: 1.5px solid var(--border-color);
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.metric-card.primary { border-left: 4px solid var(--primary-color); }
+.metric-card.confirmed { border-left: 4px solid var(--color-confirmed); }
+.metric-card.pending { border-left: 4px solid var(--color-pending); }
+.metric-card.delivering { border-left: 4px solid var(--color-delivering); }
+.metric-card.success { border-left: 4px solid var(--color-success); }
+.metric-card.danger { border-left: 4px solid var(--accent-color); }
+
+.metric-icon {
+  font-size: 30px;
+  margin-right: 16px;
+}
+
+.metric-card h3 {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.metric-card p {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.dashboard-widgets {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.widget-panel {
+  background-color: var(--surface-color);
+  border: 1.5px solid var(--border-color);
+  border-radius: 20px;
+  padding: 24px;
+}
+
+.widget-panel h3 {
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+}
+
+.widget-subtitle {
+  color: var(--text-muted);
+  font-size: 12px;
+  margin-top: 4px;
+  margin-bottom: 16px;
+}
+
+/* ==========================================================================
+   TAB 2 & 3: GRID SEARCH & MODERN TABLES
+   ========================================================================== */
+.search-filter-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.search-filter-row input {
+  flex: 2;
+  background-color: var(--surface-color);
+  border: 1.5px solid var(--border-color);
+  border-radius: 12px;
+  color: var(--text-primary);
+  padding: 12px 16px;
+  outline: none;
+  font-size: 14px;
+}
+
+.search-filter-row select {
+  flex: 1;
+  background-color: var(--surface-color);
+  border: 1.5px solid var(--border-color);
+  border-radius: 12px;
+  color: var(--text-primary);
+  padding: 12px 16px;
+  outline: none;
+  font-size: 14px;
+}
+
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  gap: 8px;
+}
+
+.checkbox-container input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary-color);
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 16px;
+  border: 1.5px solid var(--border-color);
+  background-color: var(--surface-color);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th {
+  background-color: rgba(30, 41, 59, 0.4);
+  color: var(--text-secondary);
+  padding: 16px 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1.5px solid var(--border-color);
+}
+
+td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:hover td {
+  background-color: rgba(255, 255, 255, 0.01);
+}
+
+.cell-bold {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.cell-sub {
+  color: var(--text-secondary);
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+/* Badges for status cells */
+.status-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  border-width: 1px;
+  border-style: solid;
+  letter-spacing: 0.5px;
+}
+
+.status-badge.pending { background-color: rgba(234, 179, 8, 0.12); color: var(--color-pending); border-color: rgba(234, 179, 8, 0.25); }
+.status-badge.confirmed { background-color: rgba(59, 130, 246, 0.12); color: var(--color-confirmed); border-color: rgba(59, 130, 246, 0.25); }
+.status-badge.dispatched { background-color: rgba(139, 92, 246, 0.12); color: var(--color-dispatched); border-color: rgba(139, 92, 246, 0.25); }
+.status-badge.out_for_delivery { background-color: rgba(6, 182, 212, 0.12); color: var(--color-delivering); border-color: rgba(6, 182, 212, 0.25); }
+.status-badge.delivered { background-color: rgba(16, 185, 129, 0.12); color: var(--color-success); border-color: rgba(16, 185, 129, 0.25); }
+.status-badge.cancelled { background-color: rgba(239, 68, 68, 0.12); color: var(--color-danger); border-color: rgba(239, 68, 68, 0.25); }
+
+.stock-warning {
+  color: var(--color-pending);
+  font-weight: 700;
+}
+
+.stock-depleted {
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+/* Operational action buttons */
+.row-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.btn-sm.edit { background-color: var(--border-color); color: var(--text-primary); border-color: var(--glass-border); }
+.btn-sm.stock { background-color: rgba(6, 182, 212, 0.12); color: var(--secondary-color); border-color: rgba(6, 182, 212, 0.2); }
+.btn-sm.delete { background-color: rgba(244, 63, 94, 0.1); color: var(--accent-color); border-color: rgba(244, 63, 94, 0.15); }
+.btn-sm.details { background-color: rgba(99, 102, 241, 0.12); color: var(--primary-color); border-color: rgba(99, 102, 241, 0.2); }
+
+.btn-sm:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.25);
+}
+
+/* ==========================================================================
+   TAB 4: LIVE TELEMETRY RADAR MAP LAYOUT
+   ========================================================================== */
+.map-layout {
+  display: flex;
+  gap: 20px;
+  height: 520px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.map-view-wrapper {
+  flex: 3;
+  background-color: var(--surface-color);
+  border: 1.5px solid var(--border-color);
+  border-radius: 20px;
+  overflow: hidden;
+  height: 100%;
+}
+
+#live-leaflet-map {
+  width: 100%;
+  height: 100%;
+  background-color: #070B16;
+}
+
+.map-sidebar {
+  flex: 1;
+  background-color: var(--surface-color);
+  border: 1.5px solid var(--border-color);
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.map-sidebar h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.active-tracking-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tracking-driver-card {
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tracking-driver-card:hover,
+.tracking-driver-card.selected {
+  border-color: var(--secondary-color);
+  background-color: rgba(6, 182, 212, 0.04);
+}
+
+.tracking-driver-card h4 {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tracking-driver-card p {
+  color: var(--text-secondary);
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+/* Custom markers icons for Leaflet Map */
+.custom-leaflet-marker {
+  font-size: 24px;
+  text-align: center;
+  line-height: 24px;
+}
+
+/* ==========================================================================
+   MODALS SYSTEM
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(7, 11, 22, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-card {
+  background-color: var(--surface-color);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  width: 100%;
+  max-width: 640px;
+  padding: 30px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-card.mini {
+  max-width: 400px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.modal-header h2 {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.close-modal-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.close-modal-btn:hover {
+  color: var(--accent-color);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Stock adjustment Selector radio buttons */
+.stock-med-title {
+  color: var(--secondary-color);
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.stock-action-select {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.radio-label {
+  flex: 1;
+  cursor: pointer;
+}
+
+.radio-label input {
+  display: none;
+}
+
+.radio-label span {
+  display: block;
+  text-align: center;
+  background-color: var(--border-color);
+  color: var(--text-secondary);
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1.5px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.radio-label input:checked + span {
+  color: #FFFFFF;
+}
+
+.radio-label input[value="IN"]:checked + span {
+  background-color: var(--color-success);
+  border-color: var(--color-success);
+}
+
+.radio-label input[value="OUT"]:checked + span {
+  background-color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+/* Detailed invoice styles in orders modal */
+.invoice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.invoice-panel {
+  background-color: rgba(30, 41, 59, 0.25);
+  border: 1px solid var(--border-color);
+  padding: 16px;
+  border-radius: 16px;
+}
+
+.invoice-panel h4 {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.invoice-panel p {
+  font-size: 13px;
+  line-height: 18px;
+  margin-top: 4px;
+}
+
+.invoice-items {
+  margin-top: 20px;
+}
+
+.invoice-item-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 13px;
+}
+
+.invoice-item-row:last-child {
+  border-bottom: none;
+}
+
+.invoice-item-row .qty {
+  color: var(--secondary-color);
+  font-weight: 700;
+  margin-right: 6px;
+}
+
+.invoice-item-row .price {
+  font-weight: 700;
+}
+
+.invoice-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  padding: 14px 0;
+  border-top: 2px solid var(--border-color);
+}
+
+.invoice-total-row h3 {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.invoice-total-row .amount {
+  color: var(--secondary-color);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+/* Modal footer control buttons */
+.invoice-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.invoice-actions button {
+  height: 48px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.invoice-actions .btn-confirm { background-color: var(--color-confirmed); color: #FFFFFF; }
+.invoice-actions .btn-dispatch { background-color: var(--primary-color); color: #FFFFFF; }
+.invoice-actions .btn-assign { background-color: var(--secondary-color); color: #FFFFFF; }
+.invoice-actions .btn-cancel { background-color: transparent; border: 1.5px solid var(--color-danger); color: var(--color-danger); }
+
+.driver-assign-selector {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.driver-assign-selector select {
+  flex: 3;
+  background-color: var(--bg-color);
+  border: 1.5px solid var(--border-color);
+  color: var(--text-primary);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.driver-assign-selector button {
+  flex: 1;
+  background-color: var(--secondary-color);
+  color: #FFFFFF;
+  border-radius: 8px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.invoice-actions button:hover,
+.driver-assign-selector button:hover {
+  filter: brightness(1.2);
+}

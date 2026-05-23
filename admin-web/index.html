@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Medicine Tracker Wholesales</title>
+  
+  <!-- Sleek Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Leaflet Map CSS for high-performance open maps -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  
+  <!-- Custom Styling -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= AUTH LOGIN OVERLAY GATE ================= -->
+  <div id="login-overlay" class="login-overlay">
+    <div class="glow-sphere"></div>
+    <div class="login-card">
+      <div class="login-header">
+        <span class="login-logo">💊</span>
+        <h1>Medicine Tracker</h1>
+        <p>WHOLESALE LOGISTICS WEB PORTAL</p>
+      </div>
+      
+      <div id="login-error" class="error-msg hide">⚠️ Invalid credentials</div>
+      
+      <form id="login-form">
+        <div class="input-group">
+          <label>Admin Email</label>
+          <input type="email" id="login-email" required placeholder="admin@medtracker.com">
+        </div>
+        
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="login-password" required placeholder="••••••••">
+        </div>
+        
+        <button type="submit" id="login-btn">Authenticate Console</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MAIN ADMIN WEB CONSOLE ================= -->
+  <div id="app-container" class="app-container hide">
+    
+    <!-- HEADER BAR -->
+    <header class="console-header">
+      <div class="header-logo">
+        <span class="logo-emoji">💊</span>
+        <div>
+          <h1>Medicine Tracker</h1>
+          <p>ADMIN CONTROL CENTER</p>
+        </div>
+      </div>
+      
+      <div class="header-profile">
+        <div class="admin-badge">
+          <span class="dot-active"></span>
+          <span id="admin-name">Admin Owner</span>
+        </div>
+        <button id="logout-btn" class="logout-btn">🚪 Sign Out</button>
+      </div>
+    </header>
+
+    <!-- WRAPPER LAYOUT -->
+    <div class="console-body">
+      
+      <!-- SIDE NAVIGATION BAR -->
+      <aside class="sidebar">
+        <nav class="sidebar-nav">
+          <button class="nav-item active" data-tab="dashboard-tab">📊 Dashboard</button>
+          <button class="nav-item" data-tab="medicines-tab">💊 Inventory Manager</button>
+          <button class="nav-item" data-tab="orders-tab">📦 Orders Console</button>
+          <button class="nav-item" data-tab="map-tab">📡 Live Radar Map</button>
+        </nav>
+      </aside>
+
+      <!-- MAIN TAB CONTENT PANELS -->
+      <main class="content-area">
+
+        <!-- 1. DASHBOARD TAB -->
+        <section id="dashboard-tab" class="tab-panel active">
+          <h2 class="panel-title">System Metrics Analytics</h2>
+          
+          <div class="metrics-grid">
+            <div class="metric-card primary">
+              <span class="metric-icon">💊</span>
+              <div>
+                <h3 id="med-total-count">0</h3>
+                <p>Total Medicines</p>
+              </div>
+            </div>
+            
+            <div class="metric-card confirmed">
+              <span class="metric-icon">📋</span>
+              <div>
+                <h3 id="order-total-count">0</h3>
+                <p>Total Orders</p>
+              </div>
+            </div>
+            
+            <div class="metric-card pending">
+              <span class="metric-icon">⏳</span>
+              <div>
+                <h3 id="order-pending-count">0</h3>
+                <p>Pending / Confirmed</p>
+              </div>
+            </div>
+
+            <div class="metric-card delivering">
+              <span class="metric-icon">🚚</span>
+              <div>
+                <h3 id="order-transit-count">0</h3>
+                <p>Out for Delivery</p>
+              </div>
+            </div>
+
+            <div class="metric-card success">
+              <span class="metric-icon">✅</span>
+              <div>
+                <h3 id="order-delivered-count">0</h3>
+                <p>Delivered Orders</p>
+              </div>
+            </div>
+
+            <div class="metric-card danger">
+              <span class="metric-icon">⚠️</span>
+              <div>
+                <h3 id="med-lowstock-count">0</h3>
+                <p>Low Stock Items</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-widgets">
+            <div class="widget-panel">
+              <h3>🚨 Low Stock Inventory Warnings</h3>
+              <p class="widget-subtitle">Products requiring immediate replenishment (&lt; 10 units)</p>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Medicine Name</th>
+                      <th>Batch Number</th>
+                      <th>Remaining Stock</th>
+                      <th>Unit Form</th>
+                      <th>Quick Refill</th>
+                    </tr>
+                  </thead>
+                  <tbody id="low-stock-tbody">
+                    <!-- Low stock items injected here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. MEDICINES TAB -->
+        <section id="medicines-tab" class="tab-panel">
+          <div class="panel-header-row">
+            <h2 class="panel-title">Medicine Catalog Manager</h2>
+            <button id="add-medicine-btn" class="action-btn">➕ Add New Medicine</button>
+          </div>
+
+          <div class="search-filter-row">
+            <input type="text" id="med-search-input" placeholder="🔍 Search drug name or manufacturer...">
+            
+            <select id="med-category-select">
+              <option value="">All Categories</option>
+              <option value="Antibiotics">Antibiotics</option>
+              <option value="Pain Relievers">Pain Relievers</option>
+              <option value="Cardiology">Cardiology</option>
+              <option value="Respiratory">Respiratory</option>
+              <option value="Vitamins">Vitamins</option>
+              <option value="Diabetology">Diabetology</option>
+            </select>
+
+            <label class="checkbox-container">
+              <input type="checkbox" id="med-lowstock-checkbox">
+              Show Low Stock Alert (< 10 units)
+            </label>
+          </div>
+
+          <div class="table-scroll card-shadow">
+            <table>
+              <thead>
+                <tr>
+                  <th>Medicine / Company</th>
+                  <th>Category</th>
+                  <th>Batch / Expiry</th>
+                  <th>Price ($)</th>
+                  <th>Stock Quantity</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="medicines-tbody">
+                <!-- Medicines list here -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 3. ORDERS TAB -->
+        <section id="orders-tab" class="tab-panel">
+          <h2 class="panel-title">Medicine Orders Console</h2>
+          
+          <div class="search-filter-row">
+            <select id="order-status-select">
+              <option value="">All Orders</option>
+              <option value="PENDING">PENDING</option>
+              <option value="CONFIRMED">CONFIRMED</option>
+              <option value="DISPATCHED">DISPATCHED</option>
+              <option value="OUT_FOR_DELIVERY">OUT FOR DELIVERY</option>
+              <option value="DELIVERED">DELIVERED</option>
+              <option value="CANCELLED">CANCELLED</option>
+            </select>
+          </div>
+
+          <div class="table-scroll card-shadow">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order Number</th>
+                  <th>Customer Store</th>
+                  <th>Date Placed</th>
+                  <th>Total Amount</th>
+                  <th>Status</th>
+                  <th>Delivery Partner</th>
+                  <th>Audit Actions</th>
+                </tr>
+              </thead>
+              <tbody id="orders-tbody">
+                <!-- Orders catalog here -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 4. LIVE MAP TAB -->
+        <section id="map-tab" class="tab-panel">
+          <h2 class="panel-title">Active Fleet Live Telemetry</h2>
+          <p class="panel-subtitle">Real-time GPS tracking stream of delivery employees via WebSocket</p>
+
+          <div class="map-layout">
+            <div class="map-view-wrapper">
+              <div id="live-leaflet-map"></div>
+            </div>
+
+            <aside class="map-sidebar">
+              <h3>🚚 Active Deliveries</h3>
+              <div id="active-tracking-list" class="active-tracking-list">
+                <!-- Active deliveries list injected here -->
+              </div>
+            </aside>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- ================= ADD / EDIT MEDICINE MODAL ================= -->
+    <div id="med-modal" class="modal-overlay hide">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="modal-title">Register Medicine</h2>
+          <button class="close-modal-btn" onclick="hideMedModal()">✖</button>
+        </div>
+        <form id="med-form">
+          <input type="hidden" id="med-id">
+          
+          <div class="form-grid">
+            <div class="input-group">
+              <label>Medicine / Drug Name</label>
+              <input type="text" id="med-name" required placeholder="Paracetamol 650mg">
+            </div>
+
+            <div class="input-group">
+              <label>Manufacturing Company</label>
+              <input type="text" id="med-company" required placeholder="GSK Consumer Healthcare">
+            </div>
+
+            <div class="input-group">
+              <label>Therapeutic Category</label>
+              <select id="med-category" required>
+                <option value="Antibiotics">Antibiotics</option>
+                <option value="Pain Relievers">Pain Relievers</option>
+                <option value="Cardiology">Cardiology</option>
+                <option value="Respiratory">Respiratory</option>
+                <option value="Vitamins">Vitamins</option>
+                <option value="Diabetology">Diabetology</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label>Dosing Unit Form</label>
+              <select id="med-unit" required>
+                <option value="strip">strip</option>
+                <option value="bottle">bottle</option>
+                <option value="box">box</option>
+                <option value="tablet">tablet</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label>Batch Number</label>
+              <input type="text" id="med-batch" required placeholder="PCT-202605-092">
+            </div>
+
+            <div class="input-group">
+              <label>Expiry Date</label>
+              <input type="date" id="med-expiry" required>
+            </div>
+
+            <div class="input-group">
+              <label>Unit Wholesales Price ($)</label>
+              <input type="number" id="med-price" step="0.01" required min="0" placeholder="3.20">
+            </div>
+
+            <div class="input-group" id="initial-stock-group">
+              <label>Initial Stock Quantity</label>
+              <input type="number" id="med-stock" required min="0" placeholder="400">
+            </div>
+          </div>
+
+          <div class="input-group full-width">
+            <label>Description / Usage Instructions</label>
+            <textarea id="med-description" rows="3" placeholder="Effective antipyretic for pain..."></textarea>
+          </div>
+
+          <button type="submit" id="save-med-submit">Register Medicine</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================= INVENTORY ADJUSTMENT MODAL ================= -->
+    <div id="stock-modal" class="modal-overlay hide">
+      <div class="modal-card mini">
+        <div class="modal-header">
+          <h2>Manual Stock Adjustment</h2>
+          <button class="close-modal-btn" onclick="hideStockModal()">✖</button>
+        </div>
+        <form id="stock-form">
+          <input type="hidden" id="stock-med-id">
+          
+          <h4 id="stock-med-name" class="stock-med-title">Paracetamol</h4>
+          
+          <div class="stock-action-select">
+            <label class="radio-label">
+              <input type="radio" name="stock-type" value="IN" checked>
+              <span>📈 ADD (IN)</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="stock-type" value="OUT">
+              <span>📉 SUBTRACT (OUT)</span>
+            </label>
+          </div>
+
+          <div class="input-group">
+            <label>Adjustment Quantity</label>
+            <input type="number" id="stock-qty" required min="1" placeholder="e.g. 50">
+          </div>
+
+          <div class="input-group">
+            <label>Audit Reason</label>
+            <select id="stock-reason">
+              <option value="STOCK_ADDED">STOCK_ADDED</option>
+              <option value="MANUAL_UPDATE">MANUAL_UPDATE</option>
+            </select>
+          </div>
+
+          <button type="submit">Apply Stock Shift</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================= ORDER INVOICE DETAILS & DISPATCH MODAL ================= -->
+    <div id="order-modal" class="modal-overlay hide">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>Order Fulfillment Invoice</h2>
+          <button class="close-modal-btn" onclick="hideOrderModal()">✖</button>
+        </div>
+        
+        <div id="order-modal-details">
+          <!-- Injected dynamically -->
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Leaflet Map JS CDN -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  
+  <!-- Socket.IO Client CDN -->
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  
+  <!-- Custom Core Javascript -->
+  <script src="app.js"></script>
+</body>
+</html>
